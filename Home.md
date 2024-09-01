@@ -94,4 +94,4 @@ Invoked by `write` for a [Buffer](https://nodejs.org/api/buffer.html) incoming v
 The `ContentType` is controlled the same 3 ways as for `writeStream`, including the `[HttpRequestContext.CONTENT_TYPE]` property for the buffer.
 
 ## `writeText`
-Invoked by `write` for a `string` incoming value. Unlike aforementioned methods, defaults `ContentType` to `text/plain`. Moreover, appends the `; charset=${charset}` unless it's already there. The same `charset` is used to translate the string into a Buffer to actually write out. One should a really good reason to overwrite the default `charset: 'utf-8'`.
+Invoked by `write` for a `string` incoming value. Unlike aforementioned methods, defaults `ContentType` to `text/plain`. Moreover, appends the `; charset=${charset}` unless it's already there. The same `charset` is used to translate the string into a Buffer to actually write out. One should have a really good reason to overwrite the default `charset: 'utf-8'`.
