@@ -95,3 +95,8 @@ The `ContentType` is controlled the same 3 ways as for `writeStream`, including 
 
 ## `writeText`
 Invoked by `write` for a `string` incoming value. Unlike aforementioned methods, defaults `ContentType` to `text/plain`. Moreover, appends the `; charset=${charset}` unless it's already there. The same `charset` is used to translate the string into a Buffer to actually write out. One should have a really good reason to overwrite the default `charset: 'utf-8'`.
+
+## `writeObject`
+Invoked by `write` for a plain (not [Readable](https://nodejs.org/api/stream.html#readable-streams) nor [Buffer](https://nodejs.org/api/buffer.html)) object. Executes `stringify` to obtain the string representation and then uses `writeText` to do the rest. The `ContentType` is set to 'application/json'.
+
+To build an SOAP service, `serialize` should be implemented with [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata) or like; and `contentType` must be set accordingly.
