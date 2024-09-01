@@ -20,6 +20,7 @@ async function handle (response) {
 //    stringify   : o => JSON.stringify (o),    // for .write ({...})
 //    createError : e => createError (500, e, {expose: false}),
 
+//    statusCode  : 200
 //    charset     : 'utf-8'
 //    contentType : ...
 
