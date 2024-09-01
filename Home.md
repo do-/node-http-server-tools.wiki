@@ -50,4 +50,7 @@ http.createServer ({...})
 
 # Reading Input parameters
 ## `searchParams`
-This property represents the map of query parameters, in location string. For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
+This property's value is an object composed from [url.searchParams](https://nodejs.org/api/url.html#urlsearchparams). For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
+
+## `bodyParams`
+This property represents the parsed body
