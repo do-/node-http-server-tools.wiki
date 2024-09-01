@@ -1,7 +1,7 @@
 ```js
 const {HttpRequestContext} = require ('http-server-tools')
 
-http.createServer ({...}).on ('request', (_, response) => {
+async function handle (response) {
 
   const ctx = new HttpRequestContext (response, {
 
@@ -16,8 +16,14 @@ http.createServer ({...}).on ('request', (_, response) => {
 
   })
 
-  
+  const p = ctx.searchParams // from the location string
 
-}).listen ({...})
+}
 
+http.createServer ({...})
+  .on ('request', (_, response) => 
+    handle (response)
+    .then (..., ...)
+  )
+  .listen ({...})
 ```
