@@ -3,7 +3,7 @@ const {HttpRequestContext} = require ('http-server-tools')
 
 http.createServer ({...}).on ('request', (_, response) => {
 
-  cb (new HttpRequestContext (response, {
+  const ctx = new HttpRequestContext (response, {
 
 //    keepBody    : () => false,             // always fetch the request body
 //    parse       : s => JSON.parse (s),     // for .bodyParams
@@ -14,7 +14,9 @@ http.createServer ({...}).on ('request', (_, response) => {
 //    charset     : 'utf-8'
 //    contentType : ...
 
-  })).then (..., ...)
+  })
+
+  
 
 }).listen ({...})
 
