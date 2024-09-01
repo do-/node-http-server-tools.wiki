@@ -72,3 +72,5 @@ Exception: for an undefined `.body`, `.bodyText` returns the zero length string:
 This computed property returns the result of applying the `parse` option (`JSON.parse` by default) to `.bodyText`.
 
 Exception: for a zero length `.bodyText`, `.bodyParams` returns the empty object: `{}`.
+
+So, for instance `{...searchParams, ...bodyParams}` is OK for `GET` requests without additional checks.
