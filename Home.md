@@ -16,7 +16,18 @@ async function handle (response) {
 
   })
 
-  const p = ctx.searchParams // from the location string
+  const {searchParams} = ctx // from the location string
+  
+  await ctx.readBody ()
+  const {bodyParams} = ctx   // see the `parse` option
+
+  try {
+    const result = await evaluteMyBusinessMethod ({...searchParams, ...bodyParams})
+    await ctx.write (result)
+  }
+  catch (err) {
+    await ctx.writeError (err)
+  }
 
 }
 
