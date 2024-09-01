@@ -61,4 +61,9 @@ The developer might opt to alter the `keepBody` option setting it to a function 
 ```js
   keepBody: function () {return this.searchParams.type === 'special'},
 ```
-will keep `request` unread (available for reading by the application) for `/type=special` even after `await ctx.readBody ()` is done.
+will keep `request` unread (and so, available for reading by the application) for `/type=special` even after `await ctx.readBody ()` is done.
+
+## `.bodyText`
+This computed property returns the `.body` as a string, decoded with 'utf-8' (hardcoded in the current version).
+
+Exception: for an undefined `.body`, `.bodyText` returns the zero length string: `''`.
