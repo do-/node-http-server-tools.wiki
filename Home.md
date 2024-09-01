@@ -48,6 +48,11 @@ http.createServer ({...})
   )
   .listen ({...})
 ```
+In essence, in most cases, to serve a request one should:
+* create an `HttpRequestContext` instance;
+* fetch the request completely with `ctx.readBody ()`;
+* calculate the result based on `{...searchParams, ...bodyParams}`;
+* `ctx.write ()` it out.
 
 # Reading Input parameters
 ## `.searchParams`
