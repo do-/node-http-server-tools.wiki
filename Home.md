@@ -49,8 +49,8 @@ http.createServer ({...})
 ```
 
 # Reading Input parameters
-## `searchParams`
+## `.searchParams`
 This property's value is an object composed from [url.searchParams](https://nodejs.org/api/url.html#urlsearchparams). For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
 
-## `bodyParams`
-This property represents the parsed body
+## `.body`
+Initially undefined, after `await ctx.readBody ()` this property becomes a [Buffer](https://nodejs.org/api/buffer.html#buffer) containing the whole request body, if any.
