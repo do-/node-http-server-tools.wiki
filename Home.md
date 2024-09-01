@@ -76,3 +76,6 @@ Exception: for a zero length `.bodyText`, `.bodyParams` returns the empty object
 So, for instance `{...searchParams, ...bodyParams}` is OK for `GET` requests without additional checks.
 
 For SOAP and other XML based services, it takes to redefine the `parse` option using something like [XMLParser](https://github.com/do-/node-xml-toolkit/wiki/XMLParser).
+
+# Writing results
+In short, the one-method-fits-all (but errors, see below) `ctx.write (anything)` does the job. For any kind of valid argument, it eventually writes right  bytes in `response`. Hereafter, individual cases are described.
