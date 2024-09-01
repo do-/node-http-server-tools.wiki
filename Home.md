@@ -47,3 +47,7 @@ http.createServer ({...})
   )
   .listen ({...})
 ```
+
+# Reading Input parameters
+## `searchParams`
+This property represents the map of query parameters, in location string. For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
