@@ -18,7 +18,7 @@ async function handle (response) {
 
   const {searchParams} = ctx // from the location string
   
-  await ctx.readBody ()
+  await ctx.readBody ()      // if `keepBody` returns true, does nothing
   const {bodyParams} = ctx   // see the `parse` option
 
   try {
