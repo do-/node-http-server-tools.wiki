@@ -53,4 +53,12 @@ http.createServer ({...})
 This property's value is an object composed from [url.searchParams](https://nodejs.org/api/url.html#urlsearchparams). For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
 
 ## `.body`
-Initially undefined, after `await ctx.readBody ()` this property becomes a [Buffer](https://nodejs.org/api/buffer.html#buffer) containing the whole request body, if any.
+Initially undefined, after `await ctx.readBody ()` this property becomes a [Buffer](https://nodejs.org/api/buffer.html#buffer) containing the whole request body, if the method allows it (it's `'POST'`, `'PUT'` etc., but not `'GET'`) and the `.keepBody ()` returns `false`.
+
+Otherwise, the `.readBody ()` method does nothing and exits silently. It's always safe to call it.
+
+The developer might opt to alter the `keepBody` option setting it to a function returning `false` or `true` based on the current context as `this`. For example:
+```js
+  keepBody: function () {return this.searchParams.type === 'special'},
+```
+will keep `request` unread (available for reading by the application) for `/type=special` even after `await ctx.readBody ()` is done.
