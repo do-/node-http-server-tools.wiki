@@ -87,6 +87,3 @@ To overwrite the default `application/octet-stream` type, there are three option
 * add the `[HttpRequestContext.CONTENT_TYPE]` property to the stream instance;
 * set `ctx.contentType`;
 * lowest level: explicitly call `ctx.response.setHeader ('content-length', ...)`.
-
-
-[HttpRequestContext.CONTENT_TYPE]
