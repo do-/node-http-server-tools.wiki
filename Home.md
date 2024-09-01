@@ -67,3 +67,8 @@ will keep `request` unread (and so, available for reading by the application) fo
 This computed property returns the `.body` as a string, decoded with 'utf-8' (hardcoded in the current version).
 
 Exception: for an undefined `.body`, `.bodyText` returns the zero length string: `''`.
+
+## `.bodyParams`
+This computed property returns the result of applying the `parse` option (`JSON.parse` by default) to `.bodyText`.
+
+Exception: for a zero length `.bodyText`, `.bodyParams` returns the empty object: `{}`.
