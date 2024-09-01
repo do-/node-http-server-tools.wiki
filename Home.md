@@ -79,3 +79,6 @@ For SOAP and other XML based services, it takes to redefine the `parse` option u
 
 # Writing results
 In short, the one-method-fits-all (but errors, see below) `ctx.write (anything)` does the job. For any kind of valid argument, it eventually writes right  bytes in `response`. Hereafter, individual cases are described.
+
+## `writeStream`
+This method in directly invoked by `write` for a [Readable](https://nodejs.org/api/stream.html#readable-streams) incoming value. It basically just pipes the argument into `.response`, but, first, it writes HTTP headers, `ContentType` specifically.
