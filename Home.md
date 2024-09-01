@@ -1,3 +1,8 @@
+# Installation
+```sh
+npm install http-server-tools
+```
+# Usage
 ```js
 const {HttpRequestContext} = require ('http-server-tools')
 
