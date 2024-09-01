@@ -22,7 +22,7 @@ async function handle (response) {
   const {bodyParams} = ctx   // see the `parse` option
 
   try {
-    const result = await evaluteMyBusinessMethod ({...searchParams, ...bodyParams})
+    const result = await invokeMyBusinessMethod ({...searchParams, ...bodyParams})
     await ctx.write (result)
   }
   catch (err) {
