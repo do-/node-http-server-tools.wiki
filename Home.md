@@ -82,3 +82,11 @@ In short, the one-method-fits-all (but errors, see below) `ctx.write (anything)`
 
 ## `writeStream`
 This method in directly invoked by `write` for a [Readable](https://nodejs.org/api/stream.html#readable-streams) incoming value. It basically just pipes the argument into `.response`, but, first, it writes HTTP headers, `ContentType` specifically.
+
+To overwrite the default `application/octet-stream` type, there are three options:
+* add the `[HttpRequestContext.CONTENT_TYPE]` property to the stream instance;
+* set `ctx.contentType`;
+* lowest level: explicitly call `ctx.response.setHeader ('content-length', ...)`.
+
+
+[HttpRequestContext.CONTENT_TYPE]
