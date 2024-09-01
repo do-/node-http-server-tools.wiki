@@ -81,9 +81,14 @@ For SOAP and other XML based services, it takes to redefine the `parse` option u
 In short, the one-method-fits-all (but errors, see below) `ctx.write (anything)` does the job. For any kind of valid argument, it eventually writes right  bytes in `response`. Hereafter, individual cases are described.
 
 ## `writeStream`
-This method in directly invoked by `write` for a [Readable](https://nodejs.org/api/stream.html#readable-streams) incoming value. It basically just pipes the argument into `.response`, but, first, it writes HTTP headers, `ContentType` specifically.
+This method is directly invoked by `write` for a [Readable](https://nodejs.org/api/stream.html#readable-streams) incoming value. It basically just pipes the argument into `.response`, but, first, it writes HTTP headers, `ContentType` specifically.
 
 To overwrite the default `application/octet-stream` type, there are three options:
 * add the `[HttpRequestContext.CONTENT_TYPE]` property to the stream instance;
 * set `ctx.contentType`;
 * lowest level: explicitly call `ctx.response.setHeader ('content-length', ...)`.
+
+## `writeBuffer`
+Invoked by `write` for a [Buffer](https://nodejs.org/api/buffer.html) incoming value, writes the binary content supplied into `.response`.
+
+The `ContentType` is controlled the same 3 ways as for `writeStream`, including the `[HttpRequestContext.CONTENT_TYPE]` property for the buffer.
