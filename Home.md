@@ -140,7 +140,7 @@ The result is written out with `writeText`. For a true `expose` value the text i
 
 As for any text, the `Content-Type` is `text/plain` by default, but it may me altered by setting the error's extra `[HttpRequestContext.CONTENT_TYPE]` property (e. g. for sending JSON encoded error information to the client).
 
-For `writeError`, the `statusCode` is set from the error object, overriding what was set for the context instance.
+For `writeError`, the `statusCode` is copied from the error object, overriding what was set for the context instance.
 
 # Working with Cookies
 `HttpRequestContext` wraps around the ultra popular [`cookie`](https://www.npmjs.com/package/cookie) module featuring:
