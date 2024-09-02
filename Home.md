@@ -61,13 +61,16 @@ In essence, in most cases, to serve a request one should:
 In most cases, to acquire the totality of data sent from the client, the boilerplate code
 ```js
   await ctx.readBody ()
-  const {searchParams, bodyParams} = ctx 
-  // now do something with {...searchParams, ...bodyParams}
+  const {searchParams, bodyParams, cookieParams: {sessionId}} = ctx 
+  // now do something with {...searchParams, ...bodyParams, sessionId}
 ```
 should fit right. Details are explained below in this section.
 
 ## `.searchParams`
 This property's value is an object composed from [url.searchParams](https://nodejs.org/api/url.html#urlsearchparams). For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
+
+## `.cookieParams`
+This property's getter is the shortcut to [cookie.parse ()](https://www.npmjs.com/package/cookie#cookieparsestr-options).
 
 ## `.body`
 Initially undefined, after `await ctx.readBody ()` this property becomes a [Buffer](https://nodejs.org/api/buffer.html#buffer) containing the whole request body.
