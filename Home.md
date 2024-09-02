@@ -56,6 +56,14 @@ In essence, in most cases, to serve a request one should:
 * `ctx.write ()` it out.
 
 # Reading Input parameters
+In most cases, to acquire the totality of data sent from the client, the boilerplate code
+```js
+  await ctx.readBody ()
+  const {searchParams, bodyParams} = ctx 
+  // now do something with {...searchParams, ...bodyParams}
+```
+should fit right. Details are explained below in this section.
+
 ## `.searchParams`
 This property's value is an object composed from [url.searchParams](https://nodejs.org/api/url.html#urlsearchparams). For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
 
@@ -88,8 +96,8 @@ So, for instance, `{...searchParams, ...bodyParams}` is OK for `GET` requests wi
 
 For SOAP and other XML based services, it takes to redefine the `parse` option using something like [XMLParser](https://github.com/do-/node-xml-toolkit/wiki/XMLParser).
 
-# Writing results
-In short, to send business `data` to the client, the application should call
+# Writing Results
+In short, to send business `data` (normally, a plain object or, in special cases, a stream) to the client, the application should call
 ```js
 await ctx.write (data)
 ```
@@ -116,5 +124,5 @@ Invoked by `write` for a plain (not [Readable](https://nodejs.org/api/stream.htm
 
 To build an SOAP service, `serialize` should be implemented with [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata) or like; and `contentType` must be set accordingly.
 
-# Reporting errors
+# Reporting Errors
 The `writeError` method requires an `Error` object as an argument. Normally, it should be created with [`http-errors`](https://www.npmjs.com/package/http-errors). Otherwise, the local `createError` option is used to wrap it up first — it absolutely must return an `http-errors` augmented object. The result is written out with `writeText`, the `statusCode` is set from the error object.
