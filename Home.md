@@ -60,7 +60,7 @@ In essence, in most cases, to serve a request one should:
 * calculate the result based on `{...pathParams, ...searchParams, ...bodyParams}` and, probably, `cookieParams`;
 * `ctx.write ()` it out.
 
-# Reading Input parameters
+# Reading Incoming Data
 In most cases, to acquire the totality of data sent from the client, the boilerplate code
 ```js
   await ctx.readBody ()
