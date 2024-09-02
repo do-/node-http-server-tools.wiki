@@ -71,7 +71,7 @@ should fit right. Details are explained below in this section.
 This property's value is an object composed from [url.searchParams](https://nodejs.org/api/url.html#urlsearchparams). For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
 
 ## `.pathParams`
-In many Web applications, components of the [URL's pathname](https://developer.mozilla.org/en-US/docs/Web/API/URL/pathname) with fixed positions have a clear business sense: for example, the root part is the name of an entity (name it `type`) and the second is the unique identifier (name it `id`): `/{type}/{id}`.
+In many Web applications, components of the [URL's pathname](https://developer.mozilla.org/en-US/docs/Web/API/URL/pathname) with fixed positions have a clear business sense: for example, the root part means entity (name it `type`) and the second is the unique identifier (name it `id`): `/{type}/{id}`.
 
 In such cases, `HttpRequestContext` lets configure a mapping function
 ```js
