@@ -17,13 +17,14 @@ async function handle (response) {
 //    maxBodySize : 10 * 1024 * 1024
 //    keepBody    : function () {return false}, // `this` is `ctx`
 //    parse       : s => JSON.parse (s),        // for .bodyParams
+//    pathMapping :       // e. g. ([type, id]) => ({type, id})
 
 //    stringify   : o => JSON.stringify (o),    // for .write ({...})
 //    createError : e => createError (500, e, {expose: false}),
 
 //    statusCode  : 200
 //    charset     : 'utf-8'
-//    contentType : // 'text/xml' // 'application/soap+xml'
+//    contentType :       // e. g. 'text/xml', 'application/soap+xml'
 
   })
 
