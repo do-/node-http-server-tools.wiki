@@ -16,13 +16,13 @@ async function handle (response) {
 
   const ctx = new HttpRequestContext (response, {
 
-//    maxBodySize : 10 * 1024 * 1024
 //    parse       : str => JSON.parse (str),        // for .bodyParams
-//    pathMapping :       // e. g. ([type, id]) => ({type, id})
-//    keepBody    :       // e. g. function () {return this.path [0] === 'huge'}
-
 //    stringify   : obj => JSON.stringify (obj),    // for .write ({...})
 //    createError : err => createError (500, err, {expose: false}),
+
+//    maxBodySize : 10 * 1024 * 1024
+//    pathMapping :       // e. g. ([type, id]) => ({type, id})
+//    keepBody    :       // e. g. function () {return this.path [0] === 'huge'}
 
 //    statusCode  : 200
 //    charset     : 'utf-8'
