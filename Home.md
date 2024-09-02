@@ -28,14 +28,14 @@ async function handle (response) {
 
   })
 
-  const {searchParams} = ctx // from the location string
-  const {sessionId}    = ctx.cookieParams
+  const {pathParams, searchParams} = ctx // from the URL
+  const {sessionId}                = ctx.cookieParams
   
   await ctx.readBody ()      // if the method is 'GET' or `keepBody` returns true, does nothing
   const {bodyParams} = ctx   // see the `parse` option
 
   try {
-    const result = await invokeMyBusinessMethod ({...searchParams, ...bodyParams}, sessionId)
+    const result = await invokeMyBusinessMethod ({...pathParams,...searchParams, ...bodyParams}, sessionId)
     ctx.setCookie ('sessionId', sessionId, {httpOnly: true})
     await ctx.write (result)
   }
@@ -55,15 +55,15 @@ http.createServer ({...})
 In essence, in most cases, to serve a request one should:
 * create an `HttpRequestContext` instance;
 * fetch the request completely with `ctx.readBody ()`;
-* calculate the result based on `{...searchParams, ...bodyParams}`;
+* calculate the result based on `{...pathParams, ...searchParams, ...bodyParams}` and, probably, `cookieParams`;
 * `ctx.write ()` it out.
 
 # Reading Input parameters
 In most cases, to acquire the totality of data sent from the client, the boilerplate code
 ```js
   await ctx.readBody ()
-  const {searchParams, bodyParams, cookieParams: {sessionId}} = ctx 
-  // now do something with {...searchParams, ...bodyParams} and sessionId
+  const {pathParams, searchParams, bodyParams, cookieParams: {sessionId}} = ctx 
+  // now do something with {...pathParams, ...searchParams, ...bodyParams} and sessionId
 ```
 should fit right. Details are explained below in this section.
 
