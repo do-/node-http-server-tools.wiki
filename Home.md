@@ -34,7 +34,7 @@ async function handle (response) {
   const {bodyParams} = ctx   // see the `parse` option
 
   try {
-    const result = await invokeMyBusinessMethod ({...searchParams, ...bodyParams, sessionId})
+    const result = await invokeMyBusinessMethod ({...searchParams, ...bodyParams}, sessionId)
     ctx.setCookie ('sessionId', sessionId, {httpOnly: true})
     await ctx.write (result)
   }
@@ -62,7 +62,7 @@ In most cases, to acquire the totality of data sent from the client, the boilerp
 ```js
   await ctx.readBody ()
   const {searchParams, bodyParams, cookieParams: {sessionId}} = ctx 
-  // now do something with {...searchParams, ...bodyParams, sessionId}
+  // now do something with {...searchParams, ...bodyParams} and sessionId
 ```
 should fit right. Details are explained below in this section.
 
