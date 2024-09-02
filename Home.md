@@ -1,4 +1,6 @@
-`http-server-tools` is a thin wrapper around the standard [`'node:http'`](https://nodejs.org/api/http.html) library designed for building custom Web services. Its main class, `HttpRequestContext`, incapsulates the [`ClientRequest`](https://nodejs.org/api/http.html#class-httpclientrequest)/[`ServerResponse`](https://nodejs.org/api/http.html#class-httpserverresponse) pair letting operate with [de]serialized objects instead of raw streams.
+`http-server-tools` is a thin wrapper around the standard [`'node:http'`](https://nodejs.org/api/http.html) library designed for developing custom Web services with as few external dependencies as possible, without resorting to a full blown middleware framework. Or to build such frameworks.
+
+The main class here, `HttpRequestContext`, incapsulates the [`ClientRequest`](https://nodejs.org/api/http.html#class-httpclientrequest)/[`ServerResponse`](https://nodejs.org/api/http.html#class-httpserverresponse) pair and implements an OO API hiding some transport level details.
 
 # Installation
 ```sh
