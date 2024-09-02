@@ -148,7 +148,7 @@ For `writeError`, the `statusCode` is copied from the error object, overriding w
 * the `setCookie (name, value, options)` method for writing the `.response`'s [`Set-Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie) header.
 
 # Going Low Level
-To perform any tasks uncovered by the methods described, `HttpRequestContext` has the next properties:
+To perform any tasks uncovered by the methods described, `HttpRequestContext` provides the next properties:
 
 Name | Type | Description | Possible use
 -|-|-|-
