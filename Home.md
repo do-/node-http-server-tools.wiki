@@ -77,7 +77,7 @@ In such cases, `HttpRequestContext` lets configure a mapping function
 ```js
   pathMapping: ([type, id]) => ({type, id})
 ```
-and obtain the set of named parameters in form of a plain Object via the `.pathParams` property, similar to `.searchParams`.
+and obtain the corresponding named parameters, in the form of a plain Object, via the `.pathParams` property, similar to `.searchParams`.
 
 Without `pathMapping` defined (which is the default), `.pathParams` is always an empty object `{}`.
 
