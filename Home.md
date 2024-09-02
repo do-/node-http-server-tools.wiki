@@ -134,5 +134,5 @@ The `writeError` method requires an `Error` object as an argument. Normally, it 
 
 # Working with Cookies
 `HttpRequestContext` wraps around the ultra popular [`cookie`](https://www.npmjs.com/package/cookie) module featuring:
-* the `cookieParams` property for reading the `.request`'s 'Cookie' header;
-* the `setCookie (name, value, options)` method for writing the `.response`'s 'Set-Cookie' header.
+* the `cookieParams` property for reading the `.request`'s [`Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie) header;
+* the `setCookie (name, value, options)` method for writing the `.response`'s [`Set-Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie) header.
