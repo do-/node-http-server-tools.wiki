@@ -108,6 +108,10 @@ await ctx.write (data)
 ```
 once per HTTP request. This high level all purpose method actually just checks for its argument type and forwards it to one of the specific methods described hereafter.
 
+Any of `write...` methods is presumed to be called once per request lifecycle, at its end. All custom HTTP headers (including `Set-Cookie`, see below) must be already set at this point.
+ 
+The response status code is set from `ctx.statusCode` which is initially set by configuration, `200` by default.
+
 ## `writeStream`
 This method is directly invoked by `write` for a [Readable](https://nodejs.org/api/stream.html#readable-streams) incoming value. It basically just pipes the argument into `.response`, but, first, it writes HTTP headers, `ContentType` specifically.
 
