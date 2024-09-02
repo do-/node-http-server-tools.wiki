@@ -28,12 +28,14 @@ async function handle (response) {
   })
 
   const {searchParams} = ctx // from the location string
+  const {sessionId}    = ctx.cookieParams
   
   await ctx.readBody ()      // if the method is 'GET' or `keepBody` returns true, does nothing
   const {bodyParams} = ctx   // see the `parse` option
 
   try {
-    const result = await invokeMyBusinessMethod ({...searchParams, ...bodyParams})
+    const result = await invokeMyBusinessMethod ({...searchParams, ...bodyParams, sessionId})
+    ctx.setCookie ('sessionId', sessionId, {httpOnly: true})
     await ctx.write (result)
   }
   catch (err) {
