@@ -10,6 +10,7 @@ npm install http-server-tools
 ```
 # Usage
 ```js
+const createError          = require ('http-errors')
 const {HttpRequestContext} = require ('http-server-tools')
 
 async function handle (response) {
