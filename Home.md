@@ -70,7 +70,7 @@ The same happens for `'POST'`, `'PUT'` etc. when `.keepBody ()` returns `true`. 
 ```
 will keep `.request` unread for `/type=special` even after `await ctx.readBody ()` is done.
 
-If the `maxBodySize` (10 Mb by default) limit gets exceeded, a [413 Content Too Large](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413) error is thrown.
+If the `maxBodySize` (10 Mb by default) limit gets exceeded, a [413 Content Too Large](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413) [http error](https://www.npmjs.com/package/http-errors) is thrown.
 
 Overall, it's always safe to call `await ctx.readBody ()`, once per `ctx` instance.
 
