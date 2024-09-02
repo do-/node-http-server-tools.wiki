@@ -55,7 +55,7 @@ http.createServer ({...})
   )
   .listen ({...})
 ```
-In essence, in most cases, to serve a request one should:
+In essence, in most cases, to serve a request, one should:
 * create an `HttpRequestContext` instance;
 * fetch the request completely with `await ctx.readBody ()`;
 * calculate the result based on `{...pathParams, ...searchParams, ...bodyParams}` and, probably, `cookieParams`;
