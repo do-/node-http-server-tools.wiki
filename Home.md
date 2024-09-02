@@ -84,7 +84,7 @@ This computed property returns the result of applying the `parse` option (`JSON.
 
 Exception: for a zero length `.bodyText`, `.bodyParams` returns the empty object: `{}`.
 
-So, for instance `{...searchParams, ...bodyParams}` is OK for `GET` requests without additional checks.
+So, for instance, `{...searchParams, ...bodyParams}` is OK for `GET` requests without additional checks.
 
 For SOAP and other XML based services, it takes to redefine the `parse` option using something like [XMLParser](https://github.com/do-/node-xml-toolkit/wiki/XMLParser).
 
