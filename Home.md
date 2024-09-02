@@ -134,7 +134,13 @@ Invoked by `write` for a plain (not [Readable](https://nodejs.org/api/stream.htm
 To build an SOAP service, `serialize` should be implemented with [XMLSchemata](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata) or like; and `contentType` must be set accordingly.
 
 # Reporting Errors
-The `writeError` method requires an `Error` object as an argument. Normally, it should be created with [`http-errors`](https://www.npmjs.com/package/http-errors). Otherwise, the local `createError` option is used to wrap it up first — it absolutely must return an `http-errors` augmented object. The result is written out with `writeText`, the `statusCode` is set from the error object.
+The `writeError` method requires an `Error` object as an argument. Normally, it should be created with [`http-errors`](https://www.npmjs.com/package/http-errors). Otherwise, the local `createError` option is used to wrap it up first — it absolutely must return an `http-errors` augmented object. 
+
+The result is written out with `writeText`. For a true `expose` value the text is the error's `message`; otherwise, just the status text is written.
+
+As for any text, the `Content-Type` is `text/plain` by default, but it may me altered by setting the error's extra `[HttpRequestContext.CONTENT_TYPE]` property (e. g. for sending JSON encoded error information to the client).
+
+For `writeError`, the `statusCode` is set from the error object, overriding what was set for the context instance.
 
 # Working with Cookies
 `HttpRequestContext` wraps around the ultra popular [`cookie`](https://www.npmjs.com/package/cookie) module featuring:
