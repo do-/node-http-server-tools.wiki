@@ -62,7 +62,7 @@ This property's value is an object composed from [url.searchParams](https://node
 ## `.body`
 Initially undefined, after `await ctx.readBody ()` this property becomes a [Buffer](https://nodejs.org/api/buffer.html#buffer) containing the whole request body.
 
-If the request method doesn't assume sending any body (`GET`, `HEAD` etc.), `.body` remains undefined.
+If the [HTTP Request Method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) doesn't assume sending any body (`GET`, `HEAD` etc.), `.body` remains undefined.
 
 The same happens for `'POST'`, `'PUT'` etc. when `.keepBody ()` returns `true`. By default, it never does but the developer might opt to alter it to read the `.request` stream explicitly. For example:
 ```js
