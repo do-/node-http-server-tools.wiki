@@ -1,7 +1,5 @@
 `http-server-tools` is a thin wrapper around the standard [`'node:http'`](https://nodejs.org/api/http.html) library designed for building custom Web services. Its main class, `HttpRequestContext`, incapsulates the [`ClientRequest`](https://nodejs.org/api/http.html#class-httpclientrequest)/[`ServerResponse`](https://nodejs.org/api/http.html#class-httpserverresponse) pair letting operate with [de]serialized objects instead of raw streams.
 
-Only direct dependencies here are [`cookie`](https://www.npmjs.com/package/cookie) and [`http-errors`](https://www.npmjs.com/package/http-errors).
-
 # Installation
 ```sh
 npm install http-server-tools
