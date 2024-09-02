@@ -167,3 +167,4 @@ Name | Type | Description | Possible use
 `request` | [`ClientRequest`](https://nodejs.org/api/http.html#class-httpclientrequest) | The raw request | Processing the body as a stream; see `keepBody` option
 `response` | [`ServerResponse`](https://nodejs.org/api/http.html#class-httpserverresponse) | The raw response | Setting headers
 `url` | [`URL`](https://nodejs.org/api/url.html) | Parsed `request.url` | Reading non standard parameters
+`path` | Array | `url.pathname` split by `'/'`, non empty strings only | Custom alternatives to `pathMapping`
