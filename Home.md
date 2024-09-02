@@ -131,3 +131,8 @@ To build an SOAP service, `serialize` should be implemented with [XMLSchemata](h
 
 # Reporting Errors
 The `writeError` method requires an `Error` object as an argument. Normally, it should be created with [`http-errors`](https://www.npmjs.com/package/http-errors). Otherwise, the local `createError` option is used to wrap it up first — it absolutely must return an `http-errors` augmented object. The result is written out with `writeText`, the `statusCode` is set from the error object.
+
+# Working with Cookies
+`HttpRequestContext` wraps around the ultra popular [`cookie`](https://www.npmjs.com/package/cookie) module featuring:
+* the `cookieParams` property for reading the `.request`'s 'Cookie' header;
+* the `setCookie (name, value, options)` method for writing the `.response`'s 'Set-Cookie' header.
