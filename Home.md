@@ -99,7 +99,7 @@ If the `maxBodySize` (10 Mb by default) limit gets exceeded, a [413 Content Too 
 Overall, it's always safe to call `await ctx.readBody ()`, once per `ctx` instance.
 
 ## `.bodyText`
-This computed property returns the `.body` as a string, decoded with 'utf-8' (hardcoded in the current version).
+This computed property returns the `.body` as a string, decoded with [`Content-Type`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type)'s `charset`, 'utf-8' by default.
 
 Exception: for an undefined `.body`, `.bodyText` returns the zero length string: `''`.
 
