@@ -151,6 +151,7 @@ For `writeError`, the `statusCode` is copied from the error object, overriding w
 To perform any tasks uncovered by the methods described, `HttpRequestContext` has the next properties:
 
 Name | Type | Description | Possible use
-- | - | - | -
+-|-|-|-
 `request` | [`ClientRequest`](https://nodejs.org/api/http.html#class-httpclientrequest) | The raw request | Fetch the body the custom way
-`response` | [`ServerResponse`](https://nodejs.org/api/http.html#class-httpserverresponse) | The raw request | Setting headers
+`response` | [`ServerResponse`](https://nodejs.org/api/http.html#class-httpserverresponse) | The raw response | Setting headers
+`url` | [`URL`](https://nodejs.org/api/url.html) | Parsed `request.url` | Reading non standard parameters
