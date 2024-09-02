@@ -23,7 +23,7 @@ async function handle (response) {
 
 //    statusCode  : 200
 //    charset     : 'utf-8'
-//    contentType : ...
+//    contentType : // 'text/xml' // 'application/soap+xml'
 
   })
 
