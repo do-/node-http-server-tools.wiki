@@ -89,7 +89,11 @@ So, for instance, `{...searchParams, ...bodyParams}` is OK for `GET` requests wi
 For SOAP and other XML based services, it takes to redefine the `parse` option using something like [XMLParser](https://github.com/do-/node-xml-toolkit/wiki/XMLParser).
 
 # Writing results
-In short, the one-method-fits-all (but errors, see below) `ctx.write (anything)` does the job. For any kind of valid argument, it eventually writes right  bytes in `response`. Hereafter, individual cases are described.
+In short, to send business `data` to the client, the application should call
+```js
+await ctx.write (data)
+```
+once per HTTP request. This high level all purpose method actually just checks for its argument type and forwards it to one of the specific methods described hereafter.
 
 ## `writeStream`
 This method is directly invoked by `write` for a [Readable](https://nodejs.org/api/stream.html#readable-streams) incoming value. It basically just pipes the argument into `.response`, but, first, it writes HTTP headers, `ContentType` specifically.
