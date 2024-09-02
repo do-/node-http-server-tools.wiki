@@ -70,8 +70,16 @@ should fit right. Details are explained below in this section.
 ## `.searchParams`
 This property's value is an object composed from [url.searchParams](https://nodejs.org/api/url.html#urlsearchparams). For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
 
-## `.cookieParams`
-This property's getter is the shortcut to [cookie.parse ()](https://www.npmjs.com/package/cookie#cookieparsestr-options).
+## `.pathParams`
+In many Web applications, components of the [URL's pathname](https://developer.mozilla.org/en-US/docs/Web/API/URL/pathname) with fixed positions have a clear business sense: for example, the root part is the name of an entity (name it `type`) and the second is the unique identifier (name it `id`): `/{type}/{id}`.
+
+In such cases, `HttpRequestContext` lets configure a mapping function
+```js
+  pathMapping: ([type, id]) => ({type, id})
+```
+and obtain the set of named parameters in form of a plain Object via the `.pathParams` property, similar to `.searchParams`.
+
+Without `pathMapping` defined (which is the default), `.pathParams` is always an empty object `{}`.
 
 ## `.body`
 Initially undefined, after `await ctx.readBody ()` this property becomes a [Buffer](https://nodejs.org/api/buffer.html#buffer) containing the whole request body.
@@ -101,6 +109,9 @@ Exception: for a zero length `.bodyText`, `.bodyParams` returns the empty object
 So, for instance, `{...searchParams, ...bodyParams}` is OK for `GET` requests without additional checks.
 
 For SOAP and other XML based services, it takes to redefine the `parse` option using something like [XMLParser](https://github.com/do-/node-xml-toolkit/wiki/XMLParser).
+
+## `.cookieParams`
+This property's getter is the shortcut to [cookie.parse ()](https://www.npmjs.com/package/cookie#cookieparsestr-options).
 
 # Writing Results
 In short, to send business `data` (normally, a plain object or, in special cases, a stream) to the client, the application should call
