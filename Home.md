@@ -14,6 +14,7 @@ async function handle (response) {
 
   const ctx = new HttpRequestContext (response, {
 
+//    maxBodySize : 10 * 1024 * 1024
 //    keepBody    : function () {return false}, // `this` is `ctx`
 //    parse       : s => JSON.parse (s),        // for .bodyParams
 
@@ -59,15 +60,19 @@ In essence, in most cases, to serve a request one should:
 This property's value is an object composed from [url.searchParams](https://nodejs.org/api/url.html#urlsearchparams). For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
 
 ## `.body`
-Initially undefined, after `await ctx.readBody ()` this property becomes a [Buffer](https://nodejs.org/api/buffer.html#buffer) containing the whole request body, if the method allows it (it's `'POST'`, `'PUT'` etc., but not `'GET'`) and the `.keepBody ()` returns `false`.
+Initially undefined, after `await ctx.readBody ()` this property becomes a [Buffer](https://nodejs.org/api/buffer.html#buffer) containing the whole request body.
 
-Otherwise, the `.readBody ()` method does nothing and exits silently. In that sense, it's always safe to call it.
+If the request method doesn't assume sending any body (`GET`, `HEAD` etc.), `.body` remains undefined.
 
-The developer might opt to alter the `keepBody` option setting it to a function returning `false` or `true` based on the current context as `this`. For example:
+The same happens for `'POST'`, `'PUT'` etc. when `.keepBody ()` returns `true`. By default, it never does but the developer might opt to alter it to read the `.request` stream explicitly. For example:
 ```js
   keepBody: function () {return this.searchParams.type === 'special'},
 ```
-will keep `request` unread (and so, available for reading by the application) for `/type=special` even after `await ctx.readBody ()` is done.
+will keep `.request` unread for `/type=special` even after `await ctx.readBody ()` is done.
+
+If the `maxBodySize` (10 Mb by default) limit gets exceeded, a [413 Content Too Large](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413) error is thrown.
+
+Overall, it's always safe to call `await ctx.readBody ()`, once per `ctx` instance.
 
 ## `.bodyText`
 This computed property returns the `.body` as a string, decoded with 'utf-8' (hardcoded in the current version).
