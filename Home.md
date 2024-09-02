@@ -152,6 +152,6 @@ To perform any tasks uncovered by the methods described, `HttpRequestContext` ha
 
 Name | Type | Description | Possible use
 -|-|-|-
-`request` | [`ClientRequest`](https://nodejs.org/api/http.html#class-httpclientrequest) | The raw request | Fetch the body the custom way
+`request` | [`ClientRequest`](https://nodejs.org/api/http.html#class-httpclientrequest) | The raw request | Processing the body as a stream; see `keepBody` option
 `response` | [`ServerResponse`](https://nodejs.org/api/http.html#class-httpserverresponse) | The raw response | Setting headers
 `url` | [`URL`](https://nodejs.org/api/url.html) | Parsed `request.url` | Reading non standard parameters
