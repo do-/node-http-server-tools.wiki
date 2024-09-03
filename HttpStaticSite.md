@@ -12,10 +12,10 @@ const mySite = new HttpStaticSite ({
 // index: 'index.html',
 })
 
-http.createServer ({...})
-  .on ('request', (_, response) => 
-    mySite.handle (response)
-      .then (..., ...)
-  )
-  .listen ({...})
+http.createServer ({/**/})
+  .on ('request', (_, response) => mySite.handle (response).then (
+    ()  => (), 
+    err => console.log (err)
+  ))
+  .listen ({host: '127.0.0.1', port: 8000})
 ```
