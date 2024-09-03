@@ -1,6 +1,10 @@
-`HttpStaticSite` is a tiny web server publishing the content of a given `root` directory.
+`HttpStaticSite` is a tiny web server publishing the static content of a given `root` directory.
 
-It is merely a demonstration code for [`HttpRequestContext`](https://github.com/do-/node-http-server-tools/wiki), by no means intended for use in a production environment.
+It is merely a demo for [`HttpRequestContext`](https://github.com/do-/node-http-server-tools/wiki), by no means intended for use in any production environment.
+
+Only static content is published. Directories are presented by `index` files, no listing is implemented.
+
+[Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) and [Content-Length](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Length) are set based on file name and size respectively, no other HTTP header is added.
 
 # Usage
 
@@ -23,3 +27,4 @@ http.createServer ({/**/})
 # Methods
 
 ## [`handle (response)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L75)
+This asynchronous method does the main job: for a given [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse) `response`, it writes therein the HTTP message
