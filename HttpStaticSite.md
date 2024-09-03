@@ -19,7 +19,7 @@ const mySite = new HttpStaticSite ({
 http.createServer ({/**/})
   .on ('request', (_, response) => mySite.handle (response).then (
     ()  => (), 
-    err => console.log (err)
+    err => console.log (err.path ? `File not found: ${err.path}` : err)
   ))
   .listen ({host: '127.0.0.1', port: 8000})
 ```
@@ -30,3 +30,10 @@ http.createServer ({/**/})
 This asynchronous method does the main job, it is to be called from an [http.Server](https://nodejs.org/docs/latest/api/http.html#class-httpserver) directly or through some router.
 
 For a given [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse) `response`, it writes therein the HTTP message based on `response.req.url`.
+
+## [`getFilePath (url)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L49C2-L49C19)
+For a given [`url`](https://nodejs.org/api/url.html), it returns the corresponding absolute file path under `this.root`.
+
+If the path correnponds to a directory, `index` file is used instead.
+
+If the file doesn't exist, a `404` [http error](https://www.npmjs.com/package/http-errors) with additional `path` field is thrown.
