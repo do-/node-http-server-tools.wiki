@@ -19,3 +19,7 @@ http.createServer ({/**/})
   ))
   .listen ({host: '127.0.0.1', port: 8000})
 ```
+
+# Methods
+
+## [`handle (response)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L75)
