@@ -45,4 +45,4 @@ Throws a `404` [http error](https://www.npmjs.com/package/http-errors) with addi
 For a given absolute file path, it returns the corresponding [stream.Readable](https://nodejs.org/docs/latest/api/stream.html#class-streamreadable) fith the additional `[HttpRequestContext.CONTENT_TYPE]` field set.
 
 ### [`getMimeType (path)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L41C2-L41C20)
-For a given absolute file `path`, it returns the corresponding [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) using [`mime-db`](https://www.npmjs.com/package/mime-db).
+For a given file `path`, it returns the corresponding [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) using [`mime-db`](https://www.npmjs.com/package/mime-db).
