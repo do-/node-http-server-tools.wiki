@@ -29,7 +29,9 @@ http.createServer ({/**/})
 ## [`handle (response)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L75)
 This top level asynchronous method is to be called from an [http.Server](https://nodejs.org/docs/latest/api/http.html#class-httpserver) directly or through some router.
 
-For a given [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse) `response`, it writes therein the HTTP message based on `response.req.url`.
+For a given [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse) `response`, it writes therein the HTTP message based on `this.getStream (this.getFilePath (response.req.url))` (see below).
+
+The first error occurred, is both written into the `response` (if possible) and thrown up from the method.
 
 ## [`getFilePath (url)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L49C2-L49C19)
 For a given [`url`](https://nodejs.org/api/url.html), it returns the corresponding absolute file path under `this.root`.
