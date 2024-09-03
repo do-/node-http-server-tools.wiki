@@ -36,10 +36,13 @@ For a given [`url`](https://nodejs.org/api/url.html), it returns the correspondi
 
 If the path correnponds to a directory, `index` file is used instead.
 
-If the file doesn't exist, a `404` [http error](https://www.npmjs.com/package/http-errors) with additional `path` field is thrown.
+If the file doesn't exist, an error is thrown (see below)
+
+### [`assertExists (path)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L29C2-L29C21)
+Throws a `404` [http error](https://www.npmjs.com/package/http-errors) with additional `path` field unless the `path` is not found in the file system. Otherwise, does nothing.
 
 ## [`getStream (path)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L65C2-L66C1)
 For a given absolute file path, it returns the corresponding [stream.Readable](https://nodejs.org/docs/latest/api/stream.html#class-streamreadable) fith the additional `[HttpRequestContext.CONTENT_TYPE]` field set.
 
-## [`getMimeType (path)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L41C2-L41C20)
-For a given absolute file path, it returns the corresponding [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) using [`mime-db`](https://www.npmjs.com/package/mime-db).
+### [`getMimeType (path)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L41C2-L41C20)
+For a given absolute file `path`, it returns the corresponding [Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Type) using [`mime-db`](https://www.npmjs.com/package/mime-db).
