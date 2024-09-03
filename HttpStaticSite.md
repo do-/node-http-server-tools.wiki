@@ -1,5 +1,9 @@
 `HttpStaticSite` is a tiny web server publishing the content of a given `root` directory.
 
+It is merely a demonstration code for [`HttpRequestContext`](https://github.com/do-/node-http-server-tools/wiki), by no means intended for use in a production environment.
+
+# Usage
+
 ```js
 const {HttpStaticSite} = require ('http-server-tools')
 
