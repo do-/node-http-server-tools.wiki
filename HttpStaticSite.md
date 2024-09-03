@@ -27,4 +27,4 @@ http.createServer ({/**/})
 # Methods
 
 ## [`handle (response)`](https://github.com/do-/node-http-server-tools/blob/9221a9f969727dca24c5382a1be9e7b4f2f5ee8f/lib/HttpStaticSite.js#L75)
-This asynchronous method does the main job: for a given [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse) `response`, it writes therein the HTTP message
+This asynchronous method does the main job: for a given [ServerResponse](https://nodejs.org/api/http.html#class-httpserverresponse) `response`, it writes therein the HTTP message based on `response.req.url`.
