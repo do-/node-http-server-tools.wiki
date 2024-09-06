@@ -77,7 +77,7 @@ should fit right. Details are explained below in this section.
 This property's value is an object composed from [url.searchParams](https://nodejs.org/api/url.html#urlsearchparams). For `/?type=users&id=1`, it's `{type: 'users', 'id': '1'}`.
 
 ## `.path`
-This property presents the [`url.pathname`](https://developer.mozilla.org/en-US/docs/Web/API/URL/pathname), split by `'/'`, with all empty strings filtered away, without first `pathBase` elements. For example, `http//:127.0.0.1/api/v1.0//users/1/?show=1#help` it will be 
+This property presents the [`url.pathname`](https://developer.mozilla.org/en-US/docs/Web/API/URL/pathname), split by `'/'`, with all empty strings filtered away, with first `pathBase` stripped off. For example, for `http://127.0.0.1/api/v1.0//users/1/?show=1#help` it will be 
 
 |`pathBase`|`path`|
 | - | - |
